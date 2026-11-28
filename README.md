@@ -4,45 +4,45 @@
 
 # Terminersi
 
-ターミナル（CLI）上で矢印キー操作と `Enter` キーで遊べる、純粋な Bash 製オセロ（リバーシ）ツールです。外部の実行環境や追加パッケージなしで動作します。
+Othello (Reversi) you can play in the terminal with the arrow keys and Enter. It is written in pure Bash and needs no extra runtime or packages.
 
-## 主な機能
+## Features
 
-* **直感的なキー操作**: 矢印キー（`↑` `↓` `←` `→`）でカーソルを動かし、`Enter`（または `Space`）で石を配置できます（`WASD` や `HJKL` での移動にも対応）。
+* **Direct controls**: Move the cursor with the arrow keys (`↑` `↓` `←` `→`) and place a disc with `Enter` or `Space`. `WASD` and `HJKL` also move the cursor.
 
-* **3つの対戦モード**:
+* **Three game modes**:
 
-  * 1人プレイ（黒・先手 vs CPU）
+  * One player as Black (first) against the CPU
 
-  * 1人プレイ（白・後手 vs CPU）
+  * One player as White (second) against the CPU
 
-  * 2人プレイ（ローカル対人戦）
+  * Two players on the same machine
 
-* **思考ルーチン搭載の CPU**: 序盤〜中盤は盤面評価と相手の着手可能数（モビリティ）を考慮し、終盤は石数を重視して手を選択します。
+* **A CPU that looks ahead**: In the opening and midgame it weighs board position and the opponent's number of legal moves (mobility). In the endgame it plays for disc count.
 
-* **便利なアシスト機能**:
+* **Help while you play**:
 
-  * 置ける場所（合法手）のハイライト表示（`G` キーで ON / OFF 切替）
+  * Highlight legal moves (`G` toggles this on and off)
 
-  * 直前に置かれた石の強調表示
+  * Emphasize the disc placed on the previous turn
 
-  * 1手戻す「待った」機能（`U` キー）
+  * Take back one move (`U`)
 
-## 必要要件
+## Requirements
 
-* **Bash**（macOS 標準の Bash 3.2、Linux、WSL、Git Bash など）
+* **Bash** (Bash 3.2 shipped with macOS, Linux, WSL, Git Bash, and similar)
 
-## インストールと起動方法
+## Install and play
 
-### ワンライナー
+### One-liner
 
-macOS と Linux では、次のコマンドで `~/.local/bin/terminersi` に入ります。
+On macOS and Linux, this installs `terminersi` to `~/.local/bin`.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/econanringo/Terminersi/main/install.sh | bash
 ```
 
-`~/.local/bin` が `PATH` に無いときは、インストーラーが表示する1行をシェルの設定に追加してください。起動は `terminersi` です。
+If `~/.local/bin` is not on your `PATH`, add the line the installer prints to your shell config. Start the game with `terminersi`.
 
 ### Homebrew
 
@@ -52,33 +52,32 @@ brew trust econanringo/tap
 brew install terminersi
 ```
 
-### リポジトリから直接
+### From the repository
 
 ```bash
 chmod +x main.sh
 ./main.sh
 ```
 
-実行権限を付けずに `bash main.sh` で起動することもできます。
+You can also start it without the executable bit: `bash main.sh`.
 
-## 操作方法
+## Controls
 
-### メニュー画面
+### Menu
 
-| キー | 動作 | 
-| ----- | ----- | 
-| `↑` / `↓`（または `W` / `S`、`K` / `J`） | モードの選択 | 
-| `Enter` / `Space` | 選択したモードで開始 | 
-| `Q` | 終了 | 
+| Key | Action |
+| --- | --- |
+| `↑` / `↓` (or `W` / `S`, `K` / `J`) | Choose a mode |
+| `Enter` / `Space` | Start the selected mode |
+| `Q` | Quit |
 
-### 対局画面
+### Board
 
-| キー | 動作 | 
-| ----- | ----- | 
-| `↑` / `↓` / `←` / `→`（または `WASD` / `HJKL`） | カーソル移動（端まで行くと反対側へループ） | 
-| `Enter` / `Space` | カーソル位置に石を置く | 
-| `U` | 1手戻す（待った） | 
-| `G` | 置ける場所のガイド（`..`）表示の ON / OFF 切り替え | 
-| `M` / `Esc` | メニュー画面へ戻る | 
-| `Q` / `Ctrl+C` | ゲームを終了して元のターミナル画面に復帰 | 
-
+| Key | Action |
+| --- | --- |
+| `↑` / `↓` / `←` / `→` (or `WASD` / `HJKL`) | Move the cursor (it wraps around the edges) |
+| `Enter` / `Space` | Place a disc at the cursor |
+| `U` | Take back one move |
+| `G` | Toggle the legal-move guide (`..`) |
+| `M` / `Esc` | Return to the menu |
+| `Q` / `Ctrl+C` | Quit and restore the terminal |
