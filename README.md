@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Terminersi" width="720">
+</p>
+
 # Terminersi
 
 ターミナル（CLI）上で矢印キー操作と `Enter` キーで遊べる、純粋な Bash 製オセロ（リバーシ）ツールです。外部の実行環境や追加パッケージなしで動作します。
