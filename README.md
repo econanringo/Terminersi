@@ -30,19 +30,32 @@
 
 ## インストールと起動方法
 
-1. スクリプトファイル（例: `othello.sh`）を用意し、実行権限を付与します。
+### ワンライナー
 
-   ```
-   chmod +x main.sh
-   ```
+macOS と Linux では、次のコマンドで `~/.local/bin/terminersi` に入ります。
 
-2. ターミナルで実行します。
+```bash
+curl -fsSL https://raw.githubusercontent.com/econanringo/Terminersi/main/install.sh | bash
+```
 
-   ```
-   ./mainsh
-   ```
+`~/.local/bin` が `PATH` に無いときは、インストーラーが表示する1行をシェルの設定に追加してください。起動は `terminersi` です。
 
-   実行権限を付けずに `bash othello.sh` で起動することもできます。
+### Homebrew
+
+```bash
+brew tap econanringo/tap https://github.com/econanringo/Terminersi
+brew trust econanringo/tap
+brew install terminersi
+```
+
+### リポジトリから直接
+
+```bash
+chmod +x main.sh
+./main.sh
+```
+
+実行権限を付けずに `bash main.sh` で起動することもできます。
 
 ## 操作方法
 
